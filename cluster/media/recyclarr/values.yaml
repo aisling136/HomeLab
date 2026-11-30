@@ -1,51 +1,26 @@
-app-template:
-  controllers:
-    recyclarr:
-      type: cronjob
-      cronjob:
-        schedule: 0 0 * * *
-        backoffLimit: 0
-        concurrencyPolicy: Forbid
-        successfulJobsHistory: 1
-        failedJobsHistory: 1
-        ttlSecondsAfterFinished: 86400
-      containers:
-        recyclarr:
-          image:
-            repository: ghcr.io/recyclarr/recyclarr
-            tag: 9.0.0@sha256:4973d11b18b5ef09fb226f4161eecb16434ff7e6b43c56d50fceb52fb22c66c7
-          env:
-            RECYCLARR_DATA_DIR: /tmp
-          envFrom: &envFrom
-            - secretRef:
-                name: recyclarr-secret
-          args:
-            - sync
-          securityContext:
-            allowPrivilegeEscalation: false
-            readOnlyRootFilesystem: true
-            capabilities: { drop: ["ALL"] }
-          resources:
-            requests:
-              cpu: 10m
-            limits:
-              memory: 512Mi
-      pod:
-        securityContext:
-          runAsUser: 10000
-          runAsGroup: 10000
-          runAsNonRoot: true
-          fsGroup: 10000
-          fsGroupChangePolicy: OnRootMismatch
+recyclarr:
+  image:
+    repository: ghcr.io/recyclarr/recyclarr
+    tag: 9.0.0@sha256:4973d11b18b5ef09fb226f4161eecb16434ff7e6b43c56d50fceb52fb22c66c7
+  controller:
+    kind: StatefulSet
+  apiKey:
+    existingSecret: recyclarr-secret
+    existingSecretKey: RECYCLARR_API_KEY
+  configs:
+    existingConfigMap: recyclarr-configmap
+  envFrom:
+    - secretRef:
+        name: recyclarr-secret
   persistence:
-    config:
+    state:
       existingClaim: recyclarr
-    config-file:
-      type: configMap
-      name: recyclarr-configmap
-      globalMounts:
-        - path: /config/recyclarr.yaml
-          subPath: recyclarr.yaml
-          readOnly: true
-    tmp:
-      type: emptyDir
+  deploymentAnnotations:
+    secret.reloader.stakater.com/auto: "true"
+  serviceMonitor:
+    enabled: true
+  resources:
+    requests:
+      cpu: 10m
+    limits:
+      memory: 512Mi
