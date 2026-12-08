@@ -30,8 +30,8 @@ minecraft:
     modrinth:
       projects:
         - lithium
-        - ferrite-core
-        - distanthorizons:beta
+#       - ferrite-core
+#       - distanthorizons:beta
     rcon:
       enabled: true
   envFrom:
