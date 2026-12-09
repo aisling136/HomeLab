@@ -31,7 +31,8 @@ minecraft:
       projects:
         - lithium
 #       - ferrite-core
-#       - distanthorizons:beta
+        - distanthorizons
+        - sodium
     rcon:
       enabled: true
   envFrom:
