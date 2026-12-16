@@ -53,8 +53,6 @@ spec:
       source:
         repoURL: {{ $.Values.git.repo }}
         path: '{{ `{{path}}` }}'
-        helm:
-          skipSchemaValidation: true
       syncPolicy:
         automated:
           prune: true
