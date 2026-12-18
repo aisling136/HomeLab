@@ -16,7 +16,7 @@ minecraft:
   minecraftServer:
     eula: true
     # renovate: datasource=custom.minecraft-release
-    version: "26.4"
+    version: "26.4.1"
     type: FABRIC
     difficulty: normal
     spawnProtection: 0
