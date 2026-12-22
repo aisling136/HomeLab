@@ -9,7 +9,7 @@ app-template:
         sonarr:
           image:
             repository: ghcr.io/home-operations/sonarr
-            tag: 5.0.0
+            tag: 5.0.0.3190@sha256:ef7e8e465dd65c0171a87c967f2711ed05545f50dd03b25976b26e931fef4883
           env:
             SONARR__AUTH__METHOD: External
             SONARR__AUTH__REQUIRED: DisabledForLocalAddresses

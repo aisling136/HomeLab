@@ -9,7 +9,7 @@ app-template:
         seerr:
           image:
             repository: ghcr.io/seerr-team/seerr
-            tag: v3.5.2
+            tag: v3.5.2@sha256:ccddd8e5c5b026790b447f4c97937751083227584c793864db218b460def7959
           env:
             TZ: America/New_York
             LOG_LEVEL: "info"

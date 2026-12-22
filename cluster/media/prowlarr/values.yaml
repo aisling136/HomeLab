@@ -9,7 +9,7 @@ app-template:
         prowlarr:
           image:
             repository: ghcr.io/home-operations/prowlarr
-            tag: 3.2.1
+            tag: 3.2.1.5871@sha256:776145951c34644113a4df5fc4aa3754c21e9605bdae15737f124aa8bb4fb426
           env:
             PROWLARR__APP__INSTANCENAME: Prowlarr
             PROWLARR__SERVER__PORT: &port 80

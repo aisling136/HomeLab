@@ -11,7 +11,7 @@ app-template:
         homepage:
           image:
             repository: ghcr.io/gethomepage/homepage
-            tag: v2.11.0
+            tag: v2.11@sha256:c9971307e471765dcab92e25358c9c0842abda442d8e03ff43d00d0eb03b1873
           env:
             TZ: America/NewYork
             HOMEPAGE_ALLOWED_HOSTS: home.aisling.dev
