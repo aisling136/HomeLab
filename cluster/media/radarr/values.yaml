@@ -9,7 +9,7 @@ app-template:
         radarr:
           image:
             repository: ghcr.io/home-operations/radarr
-            tag: 7.1.1.11035@sha256:0dec844c86f54a25de4b3608db83fde18d1c975ccf0234bf9eb3c07d9c686b05
+            tag: 7.1.2.11103@sha256:8cdcf219711f341172092fbeabb23b7c8d57a4f0b701d2aaa7df1c7bb0edc817
           env:
             RADARR__AUTH__METHOD: External
             RADARR__AUTH__REQUIRED: DisabledForLocalAddresses
