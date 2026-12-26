@@ -23,3 +23,7 @@ variable "onepass_service_account_token" {
 variable "allowed_ip_range" {
   type = string
 }
+
+variable "state_secret" {
+  type = string
+}

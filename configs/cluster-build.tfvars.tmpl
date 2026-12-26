@@ -19,8 +19,10 @@ cluster_name       = "{{ ( datasource "inventory").cluster_name }}"
 cluster_endpoint   = "{{ (datasource "inventory").cluster_virtual_ip }}"
 kubernetes_version = "{{ (datasource "inventory").kubernetes_version }}"
 talos_version      = "{{ (datasource "inventory").talos_version }}"
+state_secret       = "{{ (datasource "talosstate").state_secret }}"
 {{ end -}}
 
 {{ defineDatasource "inventory" "configs/inventory.yaml" }}
+{{ defineDatasource "talosstate" "tmp/talos_state.json" }}
 {{- $outPath := "tmp/cluster-build.tfvars" }}
 {{- tmpl.Exec "talostfvars" | file.Write $outPath }}

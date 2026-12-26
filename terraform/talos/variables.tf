@@ -31,3 +31,7 @@ variable "apply_mode" {
   type    = string
   default = "auto"
 }
+
+variable "state_secret" {
+  type = string
+}

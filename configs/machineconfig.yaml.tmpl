@@ -78,6 +78,8 @@ nodeIP:
   validSubnets:
     - 192.168.3.0/24
 taints:
+  node-role.kubernetes.io/control-plane:
+    $patch: delete
 labels:
   topology.kubernetes.io/region: main
   topology.kubernetes.io/zone: {{ .node.type }}

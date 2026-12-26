@@ -1,5 +1,5 @@
 Chart.lock
-*.tfstate
+*.tfstate.backup
 .terraform/
 *.tgz
 .terraform.lock.hcl
