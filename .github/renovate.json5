@@ -21,6 +21,15 @@
       depNameTemplate: "minecraft-release",
       versioningTemplate: "loose",
     },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/(^|/)versions\\.(tf|tofu)$/"],
+      "matchStrings": [
+        "required_version\\s*=\\s*\"(?<currentValue>.*?)\""
+      ],
+      "depNameTemplate": "opentofu/opentofu",
+      "datasourceTemplate": "github-releases"
+    }
   ],
   customDatasources: {
     "minecraft-release": {
@@ -32,6 +41,17 @@
     },
   },
   packageRules: [
+    //Opentofu
+    {
+      "description": "Disable HashiCorp Terraform core updates",
+      "matchManagers": ["terraform"],
+      "matchDepTypes": ["required_version"],
+      "enabled": false
+    },
+    {
+      "matchDatasources": ["terraform-provider", "terraform-module"],
+      "registryUrls": ["https://registry.opentofu.org"]
+    },
     // Auto-merge rules
     {
       description: "Auto-merge trusted OCI digests",
