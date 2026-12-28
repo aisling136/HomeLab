@@ -1,7 +1,7 @@
 mc-router:
   image:
     repository: ghcr.io/itzg/mc-router
-    tag: 1.58.8@sha256:7201eef96fd871e46c5875a27784388d766d3889b3d48e511f585afc03d9f9a1
+    tag: 1.58.10@sha256:2d05b05c5a87f37b51875dde3a76ef15b2d8bcc395cca464469e01e48c4425e7
     pullPolicy: IfNotPresent
   services:
     minecraft:
